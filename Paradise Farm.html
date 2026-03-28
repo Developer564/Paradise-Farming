@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradise Farming.co - Halal-Certified Farm in Virginia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo-placeholder {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d5016;
+            background-color: #e8d5b7;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2d5016;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #c49a3a;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #2d5016;
+            transition: color 0.3s ease;
+        }
+
+        .cart-icon:hover {
+            color: #c49a3a;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: #c41e3a;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(45, 80, 22, 0.7), rgba(45, 80, 22, 0.7)), url('https://via.placeholder.com/1920x600?text=Paradise+Farm');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .halal-badge {
+            background-color: #c41e3a;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: inline-block;
+            margin: 1rem 0;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin: 3rem 0;
+        }
+
+        h2 {
+            color: #2d5016;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h3 {
+            color: #2d5016;
+            margin-bottom: 1rem;
+        }
+
+        /* Cards */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            color: #2d5016;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Fun Facts */
+        .fun-fact {
+            background-color: #f0e6d2;
+            border-left: 4px solid #c49a3a;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+
+        .fun-fact p {
+            font-size: 1rem;
+            color: #2d5016;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        button, .btn {
+            background-color: #2d5016;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        button:hover, .btn:hover {
+            background-color: #1f3a0f;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background-color: #c49a3a;
+        }
+
+        .btn-secondary:hover {
+            background-color: #a67e2e;
+        }
+
+        /* Product */
+        .product {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .product img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .product h4 {
+            color: #2d5016;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            color: #c41e3a;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .product button {
+            width: 100%;
+        }
+
+        /* Notice Box */
+        .notice {
+            background-color: #e8d5b7;
+            border: 2px solid #c49a3a;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+            text-align: center;
+            color: #2d5016;
+            font-weight: 500;
+        }
+
+        /* Cart Drawer */
+        .cart-drawer {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .cart-drawer.active {
+            right: 0;
+        }
+
+        .cart-drawer h2 {
+            text-align: left;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: #2d5016;
+        }
+
+        .cart-item-price {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+
+        .cart-remove {
+            background-color: #c41e3a;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .cart-summary {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #2d5016;
+        }
+
+        .cart-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2d5016;
+            margin-bottom: 1rem;
+        }
+
+        .close-cart {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #2d5016;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2d5016;
+            color: white;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #c49a3a;
+        }
+
+        .footer-section a {
+            color: #e8d5b7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #c49a3a;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: #c49a3a;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1rem;
+            color: #e8d5b7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .cart-drawer {
+                width: 100%;
+                right: -100%;
+            }
+
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Hidden Pages */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-placeholder">Logo Placeholder</div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('animals')">Our Animals</a></li>
+                    <li><a href="#" onclick="showPage('store')">Farm Store</a></li>
+                    <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <button class="close-cart" onclick="toggleCart()">✕</button>
+        <h2>Shopping Cart</h2>
+        <div id="cartItems"></div>
+        <div class="cart-summary">
+            <div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
+            <button onclick="proceedToOrder()" style="width: 100%;">Proceed to Order</button>
+        </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>Paradise Farming.co</h1>
+            <p>Halal-Certified Farm in Virginia</p>
+            <div class="halal-badge">✓ Halal-Certified</div>
+        </div>
+
+        <main>
+            <!-- Welcome Section -->
+            <section>
+                <h2>Welcome to Paradise Farming</h2>
+                <p style="text-align: center; font-size: 1.1rem; color: #666;">
+                    We are a family-owned, Halal-certified farm dedicated to providing the highest quality 
+                    fresh produce and ethically-raised livestock products. Every animal is treated with care 
+                    and respect, and every product meets our strict quality standards.
+                </p>
+            </section>
+
+            <!-- Fun Facts -->
+            <section>
+                <h2>Did You Know?</h2>
+                <div class="fun-fact">
+                    <p>🐐 Goats have rectangular pupils that give them a 340-degree field of vision!</p>
+                </div>
+                <div class="fun-fact">
+                    <p>🌽 Our corn is harvested within 24 hours of your order to ensure peak freshness.</p>
+                </div>
+                <div class="fun-fact">
+                    <p>🐓 Our chickens roam freely in spacious pastures and are never confined to cages.</p>
+                </div>
+                <div class="fun-fact">
+                    <p>🐑 Each sheep in our flock is individually monitored for health and wellbeing.</p>
+                </div>
+            </section>
+
+            <!-- Preview Sections -->
+            <section>
+                <h2>Explore Our Farm</h2>
+                <div class="card-container">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x200?text=Our+Animals" alt="Our Animals">
+                        <div class="card-content">
+                            <h3>Meet Our Animals</h3>
+                            <p>Discover the livestock that make Paradise Farming special. Learn about our goats, sheep, cows, and chickens.</p>
+                            <button onclick="showPage('animals')" style="margin-top: 1rem;">Learn More</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x200?text=Farm+Store" alt="Farm Store">
+                        <div class="card-content">
+                            <h3>Farm Store</h3>
+                            <p>Shop fresh, farm-raised products directly from our farm. From eggs to produce, we have everything you need.</p>
+                            <button onclick="showPage('store')" style="margin-top: 1rem;">Shop Now</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pickup & Delivery Notice -->
+            <div class="notice">
+                📍 <strong>All products are available for local pickup.</strong><br>
+                Limited delivery options available in select areas. Contact us for details!
+            </div>
+        </main>
+    </div>
+
+    <!-- ANIMALS PAGE -->
+    <div id="animals" class="page">
+        <main>
+            <h1 style="color: #2d5016; text-align: center; margin: 2rem 0;">Our Animals</h1>
+
+            <section>
+                <div class="card-container">
+                    <!-- Sheep -->
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x200?text=Sheep" alt="Sheep">
+                        <div class="card-content">
+                            <h3>Sheep</h3>
+                            <p><strong>Breed:</strong> Heritage Dorper & Suffolk</p>
+                            <p><strong>Role:</strong> Premium lamb and wool production</p>
+                            <div class="fun-fact" style="margin-top: 1rem; border-left-color: #c49a3a;">
+                                <p>🐑 <strong>Halal-Certified Care:</strong> Our sheep are raised on open pastures with daily monitoring and veterinary care.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cows -->
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x200?text=Cows" alt="Cows">
+                        <div class="card-content">
+                            <h3>Cows</h3>
+                            <p><strong>Breed:</strong> Jersey & Holsteins</p>
+                            <p><strong>Role:</strong> Milk and dairy product production</p>
+                            <div class="fun-fact" style="margin-top: 1rem; border-left-color: #c49a3a;">
+                                <p>🐄 <strong>Halal-Certified Care:</strong> Our cows enjoy spacious grazing areas and are milked twice daily with the highest hygiene standards.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chickens -->
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x200?text=Chickens" alt="Chickens">
+                        <div class="card-content">
+                            <h3>Chickens</h3>
+                            <p><strong>Breed:</strong> Heritage & Hybrid Layers</p>
+                            <p><strong>Role:</strong> Premium egg production</p>
+                            <div class="fun-fact" style="margin-top: 1rem; border-left-color: #c49a3a;">
+                                <p>🐓 <strong>Halal-Certified Care:</strong> Our chickens roam freely in predator-secure pastures and are fed organic, non-GMO feed.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Goats -->
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x200?text=Goats" alt="Goats">
+                        <div class="card-content">
+                            <h3>Goats</h3>
+                            <p><strong>Breed:</strong> Nigerian Dwarf & Alpine</p>
+                            <p><strong>Role:</strong> Cheese and milk production</p>
+                            <div class="fun-fact" style="margin-top: 1rem; border-left-color: #c49a3a;">
+                                <p>🐐 <strong>Halal-Certified Care:</strong> Our goats are treated as family members with constant attention to their health and happiness.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- FARM STORE PAGE -->
+    <div id="store" class="page">
+        <main>
+            <h1 style="color: #2d5016; text-align: center; margin: 2rem 0;">Farm Store</h1>
+
+            <div class="notice">
+                🚚 <strong>All orders are for local pickup.</strong><br>
+                Delivery available in select areas—contact us for details.
+            </div>
+
+            <section>
+                <h2>Eggs</h2>
+                <div class="card-container">
+                    <div class="product">
+                        <img src="https://via.placeholder.com/200x150?text=Fresh+Eggs" alt="Fresh Eggs">
+                        <h4>Free-Range Eggs</h4>
+                        <div class="product-price">$5.00/dozen</div>
+                        <button onclick="addToCart('Free-Range Eggs', 5)">Add to Cart</button>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Milk & Dairy</h2>
+                <div class="card-container">
+                    <div class="product">
+                        <img src="https://via.placeholder.com/200x150?text=Fresh+Milk" alt="Fresh Milk">
+                        <h4>Fresh Whole Milk</h4>
+                        <div class="product-price">$4.00/liter</div>
+                        <button onclick="addToCart('Fresh Whole Milk', 4)">Add to Cart</button>
+                    </div>
+                    <div class="product">
+                        <img src="https://via.placeholder.com/200x150?text=Cheese" alt="Cheese">
+                        <h4>Artisan Goat Cheese</h4>
+                        <div class="product-price">$8.00/lb</div>
+                        <button onclick="addToCart('Artisan Goat Cheese', 8)">Add to Cart</button>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Grains & Hay</h2>
+                <div class="card-container">
+                    <div class="product">
+                        <img src="https://via.placeholder.com/200x150?text=Corn" alt="Corn">
+                        <h4>Fresh Corn</h4>
+                        <div class="product-price">$3.00/lb</div>
+                        <button onclick="addToCart('Fresh Corn', 3)">Add to Cart</button>
+                    </div>
+                    <div class="product">
+                        <img src="https://via.placeholder.com/200x150?text=Hay" alt="Hay">
+                        <h4>Premium Hay Bales</h4>
+                        <div class="product-price">$15.00/bale</div>
+                        <button onclick="addToCart('Premium Hay Bales', 15)">Add to Cart</button>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Fruits & Vegetables</h2>
+                <div class="card-container">
+                    <div class="product">
+                        <img src="https://via.placeholder.com/200x150?text=Organic+Apples" alt="Apples">
+                        <h4>Organic Apples</h4>
+                        <div class="product-price">$2.50/lb</div>
+                        <button onclick="addToCart('Organic Apples', 2.5)">Add to Cart</button>
+                    </div>
+                    <div class="product">
+                        <img src="https://via.placeholder.com/200x150?text=Tomatoes" alt="Tomatoes">
+                        <h4>Vine-Ripe Tomatoes</h4>
+                        <div class="product-price">$3.50/lb</div>
+                        <button onclick="addToCart('Vine-Ripe Tomatoes', 3.5)">Add to Cart</button>
+                    </div>
+                    <div class="product">
+                        <img src="https://via.placeholder.com/200x150?text=Bell+Peppers" alt="Peppers">
+                        <h4>Bell Peppers</h4>
+                        <div class="product-price">$2.00/lb</div>
+                        <button onclick="addToCart('Bell Peppers', 2)">Add to Cart</button>
+                    </div>
+                    <div class="product">
+                        <img src="https://via.placeholder.com/200x150?text=Leafy+Greens" alt="Greens">
+                        <h4>Fresh Leafy Greens</h4>
+                        <div class="product-price">$4.00/bunch</div>
+                        <button onclick="addToCart('Fresh Leafy Greens', 4)">Add to Cart</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ABOUT US PAGE -->
+    <div id="about" class="page">
+        <main>
+            <h1 style="color: #2d5016; text-align: center; margin: 2rem 0;">About Paradise Farming</h1>
+
+            <section>
+                <div class="card-container">
+                    <div style="grid-column: 1 / -1;">
+                        <img src="https://via.placeholder.com/800x400?text=Our+Farm" alt="Paradise Farm" style="width: 100%; border-radius: 10px; margin-bottom: 2rem;">
+                    </div>
+                </div>
+
+                <h2>Our Story</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #555; margin-bottom: 1.5rem;">
+                    Paradise Farming.co was founded on the principles of ethical farming, community values, and a commitment 
+                    to Halal-certified animal husbandry. Located in the heart of Virginia, our family-owned farm has been 
+                    dedicated to raising healthy, happy animals and producing the freshest farm products for over a decade.
+                </p>
+
+                <h2>Our Commitment to Halal</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #555; margin-bottom: 1.5rem;">
+                    At Paradise Farming, our Halal certification is not just a label—it is a fundamental part of our 
+                    operation. We follow strict Islamic guidelines in animal care and slaughter practices, ensuring that 
+                    every animal is treated with dignity and respect throughout its life. Our dedication to Halal standards 
+                    reflects our core values of compassion, integrity, and community service.
+                </p>
+
+                <h2>Our Values</h2>
+                <ul style="font-size: 1.1rem; line-height: 1.8; color: #555; margin-left: 2rem;">
+                    <li><strong>Ethical Treatment:</strong> Every animal on our farm is treated humanely and with the utmost care.</li>
+                    <li><strong>Quality Over Quantity:</strong> We prioritize premium products over mass production.</li>
+                    <li><strong>Community Connection:</strong> We believe in supporting local families and businesses.</li>
+                    <li><strong>Environmental Stewardship:</strong> We practice sustainable farming techniques to protect our land.</li>
+                    <li><strong>Halal Excellence:</strong> We maintain the highest standards of Halal certification.</li>
+                </ul>
+
+                <div class="notice" style="margin-top: 2rem;">
+                    📍 <strong>Located in Virginia</strong><br>
+                    Serving our community with pride and dedication.
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Paradise Farming.co</h4>
+                <p>Halal-Certified Farm</p>
+                <p>📍 Virginia, USA</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#" onclick="showPage('home')">Home</a><br>
+                <a href="#" onclick="showPage('animals')">Our Animals</a><br>
+                <a href="#" onclick="showPage('store')">Farm Store</a><br>
+                <a href="#" onclick="showPage('about')">About Us</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>📧 info@paradisefarming.co</p>
+                <p>📞 (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://facebook.com/paradisefarming" target="_blank" title="Facebook">f</a>
+                    <a href="https://instagram.com/paradisefarming" target="_blank" title="Instagram">📷</a>
+                    <a href="https://twitter.com/paradisefarming" target="_blank" title="Twitter">𝕏</a>
+                    <a href="https://tiktok.com/@paradisefarming" target="_blank" title="TikTok">♪</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year">2024</span> Paradise Farming.co. All rights reserved. | Halal-Certified Farm in Virginia</p>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageName).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleCart() {
+            document.getElementById('cartDrawer').classList.toggle('active');
+        }
+
+        function addToCart(productName, price) {
+            cart.push({ name: productName, price: price, id: Date.now() });
+            updateCart();
+            toggleCart();
+        }
+
+        function removeFromCart(itemId) {
+            cart = cart.filter(item => item.id !== itemId);
+            updateCart();
+        }
+
+        function updateCart() {
+            document.getElementById('cartCount').textContent = cart.length;
+            const cartItemsDiv = document.getElementById('cartItems');
+            cartItemsDiv.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p style="text-align: center; color: #999;">Your cart is empty</p>';
+                document.getElementById('cartTotal').textContent = '0.00';
+                return;
+            }
+
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price;
+                cartItemsDiv.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                        </div>
+                        <button class="cart-remove" onclick="removeFromCart(${item.id})">Remove</button>
+                    </div>
+                `;
+            });
+
+            document.getElementById('cartTotal').textContent = total.toFixed(2);
+        }
+
+        function proceedToOrder() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            let orderSummary = 'Order Summary:\n\n';
+            let total = 0;
+            cart.forEach(item => {
+                orderSummary += `${item.name} - $${item.price.toFixed(2)}\n`;
+                total += item.price;
+            });
+            orderSummary += `\nTotal: $${total.toFixed(2)}\n\n`;
+            orderSummary += 'This is a demo. To complete your order, please call or visit us for pickup/delivery arrangements.';
+
+            alert(orderSummary);
+        }
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
